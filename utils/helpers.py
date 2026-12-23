@@ -1,3 +1,24 @@
+import os
+
+
+def get_project_root(start_file):
+    """
+    Menemukan root proyek dengan menaik direktori dari `start_file` hingga
+    menemukan folder `assets/img` (aset statis seperti logo). Ini mencegah
+    path aset salah menunjuk ke dalam paket `api` daripada root repo.
+    """
+    cur = os.path.dirname(os.path.abspath(start_file))
+    for _ in range(10):
+        if os.path.isdir(os.path.join(cur, 'assets', 'img')):
+            return cur
+        nxt = os.path.dirname(cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    # Fallback jika tidak ditemukan: tiga tingkat atas dari berkas pemanggil
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(start_file))))
+
+
 def flatten_object(obj, prefix="", include_id=False):
     result = {}
     key_not_allow = ["_id", "id", "__v", "createdAt", "updatedAt"]

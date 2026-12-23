@@ -31,7 +31,7 @@ from utils.fetch_guard import safe_fetch
 
 bp = Blueprint('pdf', __name__)
 
-from utils.helpers import month_to_roman, format_date_indo, draw_wrapped_text, draw_signature_box
+from utils.helpers import month_to_roman, format_date_indo, draw_wrapped_text, draw_signature_box, get_project_root
 
 
 
@@ -229,8 +229,8 @@ def generate_activiness_letter():
         width, height = A4
         margin = 40
         def draw_header(c, y_pos):
-            # Base Dir untuk Assets
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            # Base Dir untuk Assets (root repo, tempat folder assets/ berada)
+            base_dir = get_project_root(__file__)
             
             def draw_logo_boxed(path, x, y, max_w, max_h, align='left'):
                 try:
@@ -844,7 +844,8 @@ def generate_ticket():
         c.drawString(60, height - 125, role.upper())
 
         # Logos
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # Root repo (tempat folder assets/ berada)
+        base_dir = get_project_root(__file__)
         logo_itsnu_path = os.path.join(base_dir, 'assets', 'img', 'itsnu-logo.png')
         logo_hima_path = os.path.join(base_dir, 'assets', 'img', 'logo.png')
         
